@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from sqlite3 import Connection
 
+from app.retrieval.room_codes import to_room_code
 from app.storage.db import get_db
 from app.utils.contracts import RetrievalResult
 from app.utils.logging import get_logger
@@ -176,10 +177,14 @@ def _build_room_context(conn: Connection, retrieval: RetrievalResult) -> list[st
     if labs:
         parts.append(f"Labs in this room: {', '.join(item['lab_name'] for item in labs)}")
 
-    staff = conn.execute(
-        "SELECT full_name, title FROM staff WHERE office_room=? AND lang='en' AND is_active=1 ORDER BY full_name LIMIT 5",
-        (row["room_number"],),
-    ).fetchall()
+    staff = [
+        item
+        for item in conn.execute(
+            "SELECT full_name, title, office_room FROM staff "
+            "WHERE office_room IS NOT NULL AND lang='en' AND is_active=1 ORDER BY full_name"
+        ).fetchall()
+        if to_room_code(item["office_room"]) == row["room_number"]
+    ][:5]
     if staff:
         names = [f"{item['title']} {item['full_name']}".strip() for item in staff]
         parts.append(f"Staff offices here: {', '.join(names)}")

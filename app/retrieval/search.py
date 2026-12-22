@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Literal
 
 from app.pipeline.arabic_normalizer import normalize_arabic_transcript, normalize_room_reference
+from app.retrieval.room_codes import to_room_code
 from app.storage.db import get_db
 from app.utils.contracts import RetrievalResult, RetrievalStatus, SpokenFacts
 from app.utils.logging import get_logger
@@ -838,7 +839,7 @@ def _hydrate_staff(conn: sqlite3.Connection, entity_id: int) -> tuple[SpokenFact
     if office_room_id:
         room_row = conn.execute(
             "SELECT id, building_id, floor_id, room_number FROM rooms WHERE LOWER(room_number)=LOWER(?) AND lang='en' LIMIT 1",
-            (office_room_id,),
+            (to_room_code(office_room_id),),
         ).fetchone()
         if room_row:
             building = room_row["building_id"]
