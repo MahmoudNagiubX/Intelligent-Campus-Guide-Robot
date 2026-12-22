@@ -2,8 +2,6 @@
 
 <img src="docs/assets/banner.webp" alt="INNO Campus Guide Robot: ask where to go, and it listens, answers aloud and sends the robot there" width="100%" />
 
-# INNO: Intelligent Campus Guide Robot
-
 [![CI](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml)
 
 <img src="https://img.shields.io/badge/Python%203.11-B4501A?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" />
