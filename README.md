@@ -1,52 +1,53 @@
-<div align="center">
+<a id="top"></a>
 
-<img src="docs/assets/banner.webp" alt="INNO Campus Guide Robot: ask where to go, and it listens, answers aloud and sends the robot there" width="100%" />
+<p align="center">
+  <img src="docs/assets/banner.webp" alt="INNO Campus Guide Robot: ask where to go, and it listens, answers aloud and sends the robot there" width="100%" />
+</p>
 
-[![CI](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/ci.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white" alt="Test status" /></a>
+  <img src="https://img.shields.io/badge/award-1st%20place%20overall%2C%20Made%20in%20ECU-B4501A?style=flat-square" alt="award: 1st place overall, Made in ECU" />
+  <img src="https://img.shields.io/badge/languages-English%20%2B%20Arabic-B4501A?style=flat-square" alt="languages: English + Arabic" />
+  <img src="https://img.shields.io/badge/runs%20on-Raspberry%20Pi%205-B4501A?style=flat-square&logo=raspberrypi&logoColor=white" alt="runs on: Raspberry Pi 5" />
+</p>
 
-<img src="https://img.shields.io/badge/Python%203.11-B4501A?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" />
-<img src="https://img.shields.io/badge/Raspberry%20Pi%205-B4501A?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5" />
-<img src="https://img.shields.io/badge/Pipecat-B4501A?style=for-the-badge" alt="Pipecat" />
-<img src="https://img.shields.io/badge/SQLite%20FTS5-B4501A?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite FTS5" />
-<img src="https://img.shields.io/badge/English%20%2B%20Arabic-B4501A?style=for-the-badge" alt="English + Arabic" />
+<p align="center">
+  <a href="#overview"><b>Overview</b></a> &nbsp;•&nbsp; <a href="#features"><b>Features</b></a> &nbsp;•&nbsp; <a href="#how-it-works"><b>How it works</b></a> &nbsp;•&nbsp; <a href="#getting-started"><b>Getting started</b></a> &nbsp;•&nbsp; <a href="#testing"><b>Testing</b></a> &nbsp;•&nbsp; <a href="#limitations"><b>Limitations</b></a>
+</p>
 
-**Ask where a room, lab, department, or staff member is. INNO listens, understands, retrieves verified campus data, responds by voice, and can hand a validated destination to the robot navigation layer.**
+## Overview
 
-[Architecture](#system-architecture) · [Quick Start](#quick-start) · [Raspberry Pi Setup](./docs/raspberry_pi_setup.md) · [Testing](#testing) · [Developer](#developer-and-project-context)
+INNO is a guide robot built for the Egyptian Chinese University (ECU). Ask it where a room, lab, department or staff member is. It answers out loud and can send the robot there.
 
-</div>
+This repository holds the robot's voice, search and conversation software. Answers about the campus come from the university's own data first, so the robot doesn't have to guess.
 
----
+<table>
+  <tr>
+    <td align="center" width="55%">
+      <img src="docs/assets/inno-at-ecu.webp" alt="White INNO guide robot beside its project banner on a university balcony" width="100%" /><br />
+      <sub><b>On show at ECU</b></sub>
+    </td>
+    <td align="center" width="45%">
+      <img src="docs/assets/inno-in-lab.webp" alt="INNO robot in the lab with its small upper screen switched on" width="100%" /><br />
+      <sub><b>In the lab</b></sub>
+    </td>
+  </tr>
+</table>
 
-## Project Overview
+## Features
 
-**INNO** is a real-world campus guide robot developed for the Egyptian Chinese University (ECU). It is designed to help students, visitors, and staff find campus locations and information through natural voice interaction.
+| Feature | What it does |
+| :--- | :--- |
+| **Wake word** | Listens for "Hey INNO" on the robot itself |
+| **Campus answers** | Finds buildings, rooms, labs, departments, staff, office hours and landmarks |
+| **Two languages** | Understands English, with optional Egyptian Arabic |
+| **Clarifying questions** | Asks what you mean when a place name fits more than one location |
+| **Natural conversation** | Remembers the last few turns and lets you interrupt |
+| **Safe navigation** | Sends the robot only to known destination codes, never to free-form instructions |
+| **Live status** | Shares its state with screens through JSON, WebSocket or MQTT |
+| **Recovery** | Restarts itself after a failure and falls back when a cloud service is down |
 
-The repository contains the robot's **AI, voice, retrieval, conversation, and navigation-integration runtime**. The system combines wake-word detection, voice activity detection, streaming speech recognition, intent routing, grounded retrieval, text-to-speech, session management, and hardware-facing action commands in one continuously running pipeline.
-
-Unlike a general chatbot, INNO is intentionally **domain-scoped and evidence-driven**. Campus answers are resolved from structured ECU data before the language model is allowed to enhance the response.
-
-## The Robot
-
-| On show at ECU | In the lab |
-|---|---|
-| ![White INNO guide robot beside its project banner on a university balcony](docs/assets/inno-at-ecu.webp) | ![INNO robot in the lab with its small upper screen switched on](docs/assets/inno-in-lab.webp) |
-
-## What INNO Can Do
-
-- Wake locally when a user says **“Hey INNO.”**
-- Detect speech boundaries using voice activity detection.
-- Stream speech recognition for responsive conversations.
-- Support English and an optional Arabic recognition path.
-- Classify campus, navigation, academic, social, and off-topic requests.
-- Retrieve buildings, rooms, labs, departments, staff, office hours, and landmarks from structured data.
-- Ask clarification questions when a destination is ambiguous.
-- Generate concise, grounded spoken answers.
-- Send validated destination codes to the navigation action bridge.
-- Publish live robot states to screen clients through JSON, WebSocket, or MQTT.
-- Preserve multi-turn sessions, support interruptions, and recover from runtime failures.
-
-## System Architecture
+## How it works
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#fdeee4','primaryTextColor':'#1b1f24','primaryBorderColor':'#b4501a','lineColor':'#b4501a','edgeLabelBackground':'#ffffff'}}}%%
@@ -70,105 +71,93 @@ flowchart LR
     O --> P[JSON / WebSocket / MQTT Status]
 ```
 
-### End-to-End Flow
+1. **Wake.** openWakeWord hears "Hey INNO" and Silero VAD finds where speech starts and stops.
+2. **Listen.** Deepgram turns English into text. In bilingual mode, ElevenLabs handles Arabic.
+3. **Understand.** A router decides whether you asked about the campus, a route, your studies or something else.
+4. **Search.** SQLite looks for a match in the campus data. If nothing fits, INNO checks its ECU knowledge, then asks a language model.
+5. **Answer.** The reply is spoken with edge-tts, and a confirmed destination goes to the robot's motion controller.
 
-```text
-Wake word
-   ↓
-Voice activity detection
-   ↓
-Streaming speech-to-text
-   ↓
-Language detection and transcript normalization
-   ↓
-Intent classification
-   ↓
-Structured retrieval and ambiguity handling
-   ↓
-Grounded response generation
-   ↓
-Voice playback and optional navigation command
+## Built with
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python%203.11-B4501A?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" />
+  <img src="https://img.shields.io/badge/Raspberry%20Pi%205-B4501A?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5" />
+  <img src="https://img.shields.io/badge/Pipecat-B4501A?style=for-the-badge" alt="Pipecat" />
+  <img src="https://img.shields.io/badge/openWakeWord-B4501A?style=for-the-badge" alt="openWakeWord" />
+  <img src="https://img.shields.io/badge/Deepgram-B4501A?style=for-the-badge&logo=deepgram&logoColor=white" alt="Deepgram" />
+  <img src="https://img.shields.io/badge/ElevenLabs-B4501A?style=for-the-badge&logo=elevenlabs&logoColor=white" alt="ElevenLabs" />
+  <img src="https://img.shields.io/badge/Groq-B4501A?style=for-the-badge" alt="Groq" />
+  <img src="https://img.shields.io/badge/SQLite%20FTS5-B4501A?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite FTS5" />
+  <img src="https://img.shields.io/badge/Docker-B4501A?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
+
+## Getting started
+
+### Requirements
+
+| What | Details |
+| :--- | :--- |
+| Python | 3.11 or 3.12 |
+| Audio | A microphone and a speaker |
+| Internet | Needed for the cloud speech and language services |
+| API keys | Deepgram and Groq, plus ElevenLabs for Arabic |
+
+### Installation
+
+**1. Download the project and install its packages**
+
+```bash
+git clone https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot.git
+cd Intelligent-Campus-Guide-Robot
+python -m venv .venv
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt -c constraints.txt
+cp .env.example .env
 ```
 
-## Engineering Highlights
+**2. Add your keys to `.env`**
 
-### Voice and Conversation Pipeline
+```env
+DEEPGRAM_API_KEY=your_deepgram_key_here
+GROQ_API_KEY=your_groq_key_here
+ENGLISH_ONLY_MODE=true
+```
 
-The live runtime is orchestrated through **Pipecat** and custom processors that connect microphone audio, VAD, streaming STT, conversation control, navigation, TTS, playback, and runtime tracing.
+**3. Check the setup, then start INNO**
 
-Important runtime behavior includes:
+```bash
+python -m scripts.health_check
+python -m app.main
+```
 
-- Wake acknowledgment with duplicate-trigger protection.
-- Multi-turn conversation keepalive.
-- Barge-in and interruption handling.
-- Echo suppression around speaker playback.
-- Session timeout and recovery behavior.
-- Automatic runtime restart after unexpected failures.
-- Stage-level latency tracing for routing, retrieval, TTS, and complete turns.
+Say "Hey INNO, where is the robotics lab?"
 
-### Grounded Campus Intelligence
+> [!TIP]
+> On a Raspberry Pi, follow the [Raspberry Pi setup guide](docs/raspberry_pi_setup.md) instead. The versions in `constraints.txt` haven't been tried there.
 
-Campus data is maintained as editable English and Arabic CSV files, synchronized into **SQLite**, and indexed with **FTS5** for fast full-text lookup.
+### Settings
 
-The retrieval path prioritizes:
+| Setting | What it does |
+| :--- | :--- |
+| `ENGLISH_ONLY_MODE=false` | Turns on Arabic. Also set `ELEVENLABS_API_KEY` |
+| `MQTT_ENABLED=true` | Shares the robot's state over MQTT. Also set `MQTT_BROKER`, `MQTT_USERNAME` and `MQTT_PASSWORD` |
 
-1. Structured database matches.
-2. Ambiguity detection and clarification.
-3. ECU knowledge-cache lookup.
-4. Controlled language-model fallback.
+## Testing
 
-This architecture keeps factual campus answers tied to maintainable data rather than relying entirely on model memory.
+| Command | What it runs |
+| :--- | :--- |
+| `pytest -q -m "not hardware"` | Every test that needs no hardware or keys, the same as CI |
+| `pytest tests/unit -q` | Unit tests |
+| `pytest tests/integration -q` | Integration tests |
+| `python -m scripts.smoke_test` | A quick run with stand-in services |
+| `python -m scripts.health_check` | A check of settings, audio devices, models and storage |
 
-### Bilingual Experience
+`scripts/debug/` has small tools for checking the microphone, wake word and search by hand.
 
-The voice layer supports two operating modes:
+## Project structure
 
-- **English-only mode:** Deepgram Nova-3 handles streaming speech recognition.
-- **Bilingual mode:** Deepgram specializes in English while ElevenLabs Scribe handles Arabic, with arbitration and duplicate-final suppression between both recognition paths.
-
-Arabic transcript normalization and dedicated Arabic retrieval logic improve handling of Egyptian Arabic campus requests, room references, and phonetic variations.
-
-### Navigation Safety Boundary
-
-The AI layer never sends arbitrary free-form movement instructions directly to the robot.
-
-Navigation requests must resolve to a known `nav_code`. The navigation bridge validates the target, handles busy/rejected/timeout states, and returns localized feedback when navigation cannot start safely.
-
-### Operational Reliability
-
-The project includes deployment-oriented safeguards:
-
-- Pre-flight health checks for configuration, storage, audio devices, models, prompts, and dependencies.
-- Typed environment configuration with Pydantic Settings.
-- Structured application logging.
-- Retry and fallback behavior for cloud services and TTS.
-- Atomic runtime-status file updates.
-- Optional WebSocket state broadcasting.
-- Optional TLS-enabled MQTT publishing.
-- Docker and Raspberry Pi 5 deployment support.
-- Unit, integration, end-to-end, and hardware-marked tests.
-
-## Technology Stack
-
-| Layer | Technology |
-|---|---|
-| **Language** | Python 3.11 |
-| **Edge computer** | Raspberry Pi 5, 8 GB RAM |
-| **Orchestration** | Pipecat |
-| **Wake word** | openWakeWord with a local `hey_ino.onnx` model |
-| **Voice activity detection** | Silero VAD |
-| **English STT** | Deepgram Nova-3 |
-| **Arabic STT** | ElevenLabs Scribe v2, optional |
-| **Intent routing and response generation** | Groq-hosted Llama model |
-| **Grounding layer** | SQLite, FTS5, CSV synchronization, ECU knowledge cache |
-| **Text-to-speech** | edge-tts with English and Egyptian Arabic voices |
-| **Robot integration** | Navigation action bridge and command bus |
-| **UI state integration** | JSON, WebSocket, MQTT |
-| **Configuration** | Pydantic Settings and `.env` |
-| **Testing** | pytest and pytest-asyncio |
-| **Deployment** | Raspberry Pi OS, Docker, optional systemd service |
-
-## Repository Structure
+<details>
+<summary><b>Show the folders</b></summary>
 
 ```text
 Intelligent-Campus-Guide-Robot/
@@ -200,170 +189,30 @@ Intelligent-Campus-Guide-Robot/
 └── requirements.txt
 ```
 
-## Quick Start
+</details>
 
-### Requirements
+## Limitations
 
-- Python 3.11 or 3.12
-- A microphone and speaker
-- Internet access for the configured cloud speech and language services
-- Deepgram and Groq API keys
-- ElevenLabs key only when bilingual Arabic STT is enabled
-
-### Installation
-
-```bash
-git clone https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot.git
-cd Intelligent-Campus-Guide-Robot
-
-python -m venv .venv
-```
-
-Activate the environment:
-
-```powershell
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-```
-
-```bash
-# Linux / Raspberry Pi
-source .venv/bin/activate
-```
-
-Install dependencies and create the environment file. `constraints.txt` holds the versions the tests last passed with; on a Raspberry Pi, follow the [setup guide](docs/raspberry_pi_setup.md) instead, because those versions haven't been tried there.
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt -c constraints.txt
-cp .env.example .env
-```
-
-On Windows PowerShell, use:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Add the required keys:
-
-```env
-DEEPGRAM_API_KEY=your_deepgram_key_here
-GROQ_API_KEY=your_groq_key_here
-ENGLISH_ONLY_MODE=true
-```
-
-Validate the environment, then start INNO:
-
-```bash
-python -m scripts.health_check
-python -m app.main
-```
-
-Try:
-
-```text
-Hey INNO, where is the robotics lab?
-```
-
-## Configuration Modes
-
-### Enable Arabic
-
-```env
-ENGLISH_ONLY_MODE=false
-ELEVENLABS_API_KEY=your_elevenlabs_key_here
-```
-
-### Enable MQTT Robot-State Publishing
-
-```env
-MQTT_ENABLED=true
-MQTT_BROKER=your_broker_host
-MQTT_USERNAME=your_username
-MQTT_PASSWORD=your_password
-```
-
-The AI runtime publishes simplified state values for hardware/UI coordination:
-
-```text
-wait   → idle
-listen → listening or processing
-speak  → voice playback
-```
-
-## Testing
-
-The suite separates deterministic software tests from tests that require real hardware or live credentials.
-
-```bash
-# Full suite
-pytest -q
-
-# Unit tests
-pytest tests/unit -q
-
-# Integration tests
-pytest tests/integration -q
-
-# Mock smoke test
-python -m scripts.smoke_test
-
-# Pre-flight deployment check
-python -m scripts.health_check
-```
-
-GitHub Actions runs every test except the one marked `hardware`, which needs a microphone, a speaker and live cloud credentials. To skip it locally, use `pytest -q -m "not hardware"`.
-
-`scripts/debug/` holds small manual tools for checking the microphone, the wake word and retrieval. Run them from the project root, for example `python -m scripts.debug.retrieval_check`.
-
-## Deployment
-
-The primary target is a **Raspberry Pi 5 running Raspberry Pi OS 64-bit**.
-
-Deployment support includes:
-
-- CPU-only PyTorch installation guidance.
-- USB microphone and speaker configuration.
-- Docker support for ARM64 and x86 development environments.
-- Startup health checks.
-- Optional systemd auto-start service.
-- Runtime logs and automatic restart behavior.
-
-See the complete guide: [`docs/raspberry_pi_setup.md`](./docs/raspberry_pi_setup.md)
-
-## Design Boundaries
-
-- INNO is a campus-focused assistant, not a general-purpose chatbot.
-- Cloud STT, routing, and TTS services require a stable network connection.
-- Physical navigation is executed by an external robot-control layer through validated target codes.
-- Audio-device indexes and echo behavior must be tuned for the deployed microphone and speaker setup.
+- INNO answers questions about the campus. It isn't a general chatbot.
+- Speech and language services need a steady internet connection.
+- A separate motion controller moves the robot.
+- Microphone and echo settings need tuning for each robot.
 - The automated tests don't cover the physical robot, real microphones or live cloud services.
-- Campus accuracy depends on keeping the CSV knowledge sources current.
+- Answers are only as current as the campus data files.
 
-## Recognition
+## Team
 
-The broader **INNOVATRONICS** robot platform received **1st Place Overall at the Made in ECU Competition**. The project brought together AI, software, embedded systems, navigation, electronics, mechanical design, UI/UX, and communication into one working campus-assistance platform.
+INNO was built by **INNOVATRONICS**, a student robotics team at the Egyptian Chinese University. The robot won **1st place overall at the Made in ECU Competition**.
 
-## Developer and Project Context
-
-This is a team robotics project developed as part of **INNOVATRONICS at the Egyptian Chinese University**.
-
-### My Focus — Mahmoud Nagiub
-
-My primary contribution was the **AI and voice system** represented in this repository, including the streaming conversation pipeline, grounded campus retrieval, bilingual handling, response orchestration, runtime reliability, robot-state integration, and Raspberry Pi deployment work.
-
-**Muhammad Mohsen** also contributed to this repository.
-
-This project reflects the kind of engineering I want to continue building: AI systems that do more than return text—systems that interact with real users, connect to physical hardware, manage failure states, and operate as part of a complete product.
-
-- GitHub: [@MahmoudNagiubX](https://github.com/MahmoudNagiubX)
-- LinkedIn: [Mahmoud Nagiub](https://www.linkedin.com/in/mahmoudnagiubb/)
+| Person | Part in this repository |
+| :--- | :--- |
+| [Mahmoud Nagiub](https://github.com/MahmoudNagiubX) | AI and voice system: conversation, campus search, Arabic support and Raspberry Pi setup |
+| Muhammad Mohsen | Contributor |
 
 ---
 
-<div align="center">
-
-**Built by a multidisciplinary team. Grounded in real campus data. Designed for real human interaction.** 🤖
-
-</div>
+<p align="center">
+  Built by <a href="https://github.com/MahmoudNagiubX"><b>Mahmoud Nagiub</b></a>, Software Engineering student at the Egyptian Chinese University
+  <br />
+  <a href="https://github.com/MahmoudNagiubX">GitHub</a> &nbsp;•&nbsp; <a href="https://www.linkedin.com/in/mahmoudnagiubb/">LinkedIn</a> &nbsp;•&nbsp; <a href="#top">Back to top</a>
+</p>
