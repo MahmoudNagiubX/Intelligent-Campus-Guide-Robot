@@ -145,7 +145,20 @@ def test_build_connect_options_locks_language_to_en_in_dual_mode(monkeypatch: py
     assert options["utterance_end_ms"] == 1500
     assert options["vad_events"] is True
     assert "no_delay" not in options
-    assert "keyterm" not in options
+
+
+@pytest.mark.parametrize(("enabled", "expected"), [("true", ["Robotics Lab"]), ("false", None)])
+def test_build_connect_options_sends_keyterms_only_when_enabled(
+    monkeypatch: pytest.MonkeyPatch, enabled: str, expected: list[str] | None
+) -> None:
+    monkeypatch.setenv("DEEPGRAM_KEYTERM_PROMPTING_ENABLED", enabled)
+    get_settings.cache_clear()
+    try:
+        options = DeepgramStreamingClient(mock=True, language="en", keyterms=["Robotics Lab"])._build_connect_options()
+    finally:
+        get_settings.cache_clear()
+
+    assert options.get("keyterm") == expected
 
 
 def test_build_connect_options_keyterms_feature_flag(monkeypatch: pytest.MonkeyPatch) -> None:
