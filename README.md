@@ -1,16 +1,16 @@
 <div align="center">
 
-# 🤖 INNO — Intelligent Campus Guide Robot
+<img src="docs/assets/banner.webp" alt="INNO Campus Guide Robot: ask where to go, and it listens, answers aloud and sends the robot there" width="100%" />
 
-### A bilingual, voice-first campus assistant that connects grounded AI answers with real robot navigation
+# INNO: Intelligent Campus Guide Robot
 
 [![CI](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-5-A22846?logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/)
-[![Voice AI](https://img.shields.io/badge/Voice%20AI-Streaming-6C63FF)](#voice-and-conversation-pipeline)
-[![RAG](https://img.shields.io/badge/RAG-Grounded%20Retrieval-0A7EA4)](#grounded-campus-intelligence)
-[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Arabic-E67E22)](#bilingual-experience)
-[![Deployment](https://img.shields.io/badge/Deployment-Raspberry%20Pi%20%7C%20Docker-2496ED?logo=docker&logoColor=white)](#deployment)
+
+<img src="https://img.shields.io/badge/Python%203.11-B4501A?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" />
+<img src="https://img.shields.io/badge/Raspberry%20Pi%205-B4501A?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5" />
+<img src="https://img.shields.io/badge/Pipecat-B4501A?style=for-the-badge" alt="Pipecat" />
+<img src="https://img.shields.io/badge/SQLite%20FTS5-B4501A?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite FTS5" />
+<img src="https://img.shields.io/badge/English%20%2B%20Arabic-B4501A?style=for-the-badge" alt="English + Arabic" />
 
 **Ask where a room, lab, department, or staff member is. INNO listens, understands, retrieves verified campus data, responds by voice, and can hand a validated destination to the robot navigation layer.**
 
@@ -20,7 +20,7 @@
 
 ---
 
-## 🎯 Project Overview
+## Project Overview
 
 **INNO** is a real-world campus guide robot developed for the Egyptian Chinese University (ECU). It is designed to help students, visitors, and staff find campus locations and information through natural voice interaction.
 
@@ -28,13 +28,13 @@ The repository contains the robot's **AI, voice, retrieval, conversation, and na
 
 Unlike a general chatbot, INNO is intentionally **domain-scoped and evidence-driven**. Campus answers are resolved from structured ECU data before the language model is allowed to enhance the response.
 
-## 📸 The Robot
+## The Robot
 
 | On show at ECU | In the lab |
 |---|---|
 | ![White INNO guide robot beside its project banner on a university balcony](docs/assets/inno-at-ecu.webp) | ![INNO robot in the lab with its small upper screen switched on](docs/assets/inno-in-lab.webp) |
 
-## ✨ What INNO Can Do
+## What INNO Can Do
 
 - Wake locally when a user says **“Hey INNO.”**
 - Detect speech boundaries using voice activity detection.
@@ -48,9 +48,10 @@ Unlike a general chatbot, INNO is intentionally **domain-scoped and evidence-dri
 - Publish live robot states to screen clients through JSON, WebSocket, or MQTT.
 - Preserve multi-turn sessions, support interruptions, and recover from runtime failures.
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#fdeee4','primaryTextColor':'#1b1f24','primaryBorderColor':'#b4501a','lineColor':'#b4501a','edgeLabelBackground':'#ffffff'}}}%%
 flowchart LR
     A[Microphone] --> B[openWakeWord]
     B --> C[Silero VAD]
@@ -71,7 +72,7 @@ flowchart LR
     O --> P[JSON / WebSocket / MQTT Status]
 ```
 
-### 🔄 End-to-End Flow
+### End-to-End Flow
 
 ```text
 Wake word
@@ -91,9 +92,9 @@ Grounded response generation
 Voice playback and optional navigation command
 ```
 
-## ⚙️ Engineering Highlights
+## Engineering Highlights
 
-### 🎙️ Voice and Conversation Pipeline
+### Voice and Conversation Pipeline
 
 The live runtime is orchestrated through **Pipecat** and custom processors that connect microphone audio, VAD, streaming STT, conversation control, navigation, TTS, playback, and runtime tracing.
 
@@ -107,7 +108,7 @@ Important runtime behavior includes:
 - Automatic runtime restart after unexpected failures.
 - Stage-level latency tracing for routing, retrieval, TTS, and complete turns.
 
-### 📚 Grounded Campus Intelligence
+### Grounded Campus Intelligence
 
 Campus data is maintained as editable English and Arabic CSV files, synchronized into **SQLite**, and indexed with **FTS5** for fast full-text lookup.
 
@@ -120,7 +121,7 @@ The retrieval path prioritizes:
 
 This architecture keeps factual campus answers tied to maintainable data rather than relying entirely on model memory.
 
-### 🌐 Bilingual Experience
+### Bilingual Experience
 
 The voice layer supports two operating modes:
 
@@ -129,13 +130,13 @@ The voice layer supports two operating modes:
 
 Arabic transcript normalization and dedicated Arabic retrieval logic improve handling of Egyptian Arabic campus requests, room references, and phonetic variations.
 
-### 🧭 Navigation Safety Boundary
+### Navigation Safety Boundary
 
 The AI layer never sends arbitrary free-form movement instructions directly to the robot.
 
 Navigation requests must resolve to a known `nav_code`. The navigation bridge validates the target, handles busy/rejected/timeout states, and returns localized feedback when navigation cannot start safely.
 
-### 🛡️ Operational Reliability
+### Operational Reliability
 
 The project includes deployment-oriented safeguards:
 
@@ -149,7 +150,7 @@ The project includes deployment-oriented safeguards:
 - Docker and Raspberry Pi 5 deployment support.
 - Unit, integration, end-to-end, and hardware-marked tests.
 
-## 🧰 Technology Stack
+## Technology Stack
 
 | Layer | Technology |
 |---|---|
@@ -169,7 +170,7 @@ The project includes deployment-oriented safeguards:
 | **Testing** | pytest and pytest-asyncio |
 | **Deployment** | Raspberry Pi OS, Docker, optional systemd service |
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 Intelligent-Campus-Guide-Robot/
@@ -201,9 +202,9 @@ Intelligent-Campus-Guide-Robot/
 └── requirements.txt
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
-### ✅ Requirements
+### Requirements
 
 - Python 3.11 or 3.12
 - A microphone and speaker
@@ -211,7 +212,7 @@ Intelligent-Campus-Guide-Robot/
 - Deepgram and Groq API keys
 - ElevenLabs key only when bilingual Arabic STT is enabled
 
-### 📦 Installation
+### Installation
 
 ```bash
 git clone https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot.git
@@ -267,16 +268,16 @@ Try:
 Hey INNO, where is the robotics lab?
 ```
 
-## 🔧 Configuration Modes
+## Configuration Modes
 
-### 🗣️ Enable Arabic
+### Enable Arabic
 
 ```env
 ENGLISH_ONLY_MODE=false
 ELEVENLABS_API_KEY=your_elevenlabs_key_here
 ```
 
-### 📡 Enable MQTT Robot-State Publishing
+### Enable MQTT Robot-State Publishing
 
 ```env
 MQTT_ENABLED=true
@@ -293,7 +294,7 @@ listen → listening or processing
 speak  → voice playback
 ```
 
-## 🧪 Testing
+## Testing
 
 The suite separates deterministic software tests from tests that require real hardware or live credentials.
 
@@ -318,7 +319,7 @@ GitHub Actions runs every test except the one marked `hardware`, which needs a m
 
 `scripts/debug/` holds small manual tools for checking the microphone, the wake word and retrieval. Run them from the project root, for example `python -m scripts.debug.retrieval_check`.
 
-## 🖥️ Deployment
+## Deployment
 
 The primary target is a **Raspberry Pi 5 running Raspberry Pi OS 64-bit**.
 
@@ -333,7 +334,7 @@ Deployment support includes:
 
 See the complete guide: [`docs/raspberry_pi_setup.md`](./docs/raspberry_pi_setup.md)
 
-## ⚠️ Design Boundaries
+## Design Boundaries
 
 - INNO is a campus-focused assistant, not a general-purpose chatbot.
 - Cloud STT, routing, and TTS services require a stable network connection.
@@ -342,15 +343,15 @@ See the complete guide: [`docs/raspberry_pi_setup.md`](./docs/raspberry_pi_setup
 - The automated tests don't cover the physical robot, real microphones or live cloud services.
 - Campus accuracy depends on keeping the CSV knowledge sources current.
 
-## 🏆 Recognition
+## Recognition
 
 The broader **INNOVATRONICS** robot platform received **1st Place Overall at the Made in ECU Competition**. The project brought together AI, software, embedded systems, navigation, electronics, mechanical design, UI/UX, and communication into one working campus-assistance platform.
 
-## 👨‍💻 Developer and Project Context
+## Developer and Project Context
 
 This is a team robotics project developed as part of **INNOVATRONICS at the Egyptian Chinese University**.
 
-### 🎯 My Focus — Mahmoud Nagiub
+### My Focus — Mahmoud Nagiub
 
 My primary contribution was the **AI and voice system** represented in this repository, including the streaming conversation pipeline, grounded campus retrieval, bilingual handling, response orchestration, runtime reliability, robot-state integration, and Raspberry Pi deployment work.
 
