@@ -4,6 +4,7 @@
 
 ### A bilingual, voice-first campus assistant that connects grounded AI answers with real robot navigation
 
+[![CI](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahmoudNagiubX/Intelligent-Campus-Guide-Robot/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-5-A22846?logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/)
 [![Voice AI](https://img.shields.io/badge/Voice%20AI-Streaming-6C63FF)](#voice-and-conversation-pipeline)
@@ -27,26 +28,11 @@ The repository contains the robot's **AI, voice, retrieval, conversation, and na
 
 Unlike a general chatbot, INNO is intentionally **domain-scoped and evidence-driven**. Campus answers are resolved from structured ECU data before the language model is allowed to enhance the response.
 
-## 📸 Real-World Prototype
+## 📸 The Robot
 
-<p align="center">
-  <img src="./docs/assets/Screenshot_20260504_171651_LinkedIn.jpg" alt="INNO intelligent campus guide robot project overview" width="900" />
-</p>
-
-<table>
-  <tr>
-    <td width="50%">
-      <img src="./docs/assets/20260428_120741.jpg" alt="INNO campus guide robot displayed at ECU" />
-    </td>
-    <td width="50%">
-      <img src="./docs/assets/20260428_114840.jpg" alt="Developing the INNO AI and voice system beside the robot" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Campus demonstration</strong></td>
-    <td align="center"><strong>AI and voice system development</strong></td>
-  </tr>
-</table>
+| On show at ECU | In the lab |
+|---|---|
+| ![White INNO guide robot beside its project banner on a university balcony](docs/assets/inno-at-ecu.webp) | ![INNO robot in the lab with its small upper screen switched on](docs/assets/inno-in-lab.webp) |
 
 ## ✨ What INNO Can Do
 
@@ -210,6 +196,7 @@ Intelligent-Campus-Guide-Robot/
 ├── scripts/              # Health checks, smoke tests, and data refresh tools
 ├── tests/                # Unit, integration, end-to-end, and hardware tests
 ├── .env.example
+├── constraints.txt
 ├── Makefile
 └── requirements.txt
 ```
@@ -245,11 +232,11 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-Install dependencies and create the environment file:
+Install dependencies and create the environment file. `constraints.txt` holds the versions the tests last passed with; on a Raspberry Pi, follow the [setup guide](docs/raspberry_pi_setup.md) instead, because those versions haven't been tried there.
 
 ```bash
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements.txt -c constraints.txt
 cp .env.example .env
 ```
 
@@ -327,7 +314,9 @@ python -m scripts.smoke_test
 python -m scripts.health_check
 ```
 
-Hardware-dependent scenarios are marked separately in `pytest.ini`.
+GitHub Actions runs every test except the one marked `hardware`, which needs a microphone, a speaker and live cloud credentials. To skip it locally, use `pytest -q -m "not hardware"`.
+
+`scripts/debug/` holds small manual tools for checking the microphone, the wake word and retrieval. Run them from the project root, for example `python -m scripts.debug.retrieval_check`.
 
 ## 🖥️ Deployment
 
@@ -350,6 +339,7 @@ See the complete guide: [`docs/raspberry_pi_setup.md`](./docs/raspberry_pi_setup
 - Cloud STT, routing, and TTS services require a stable network connection.
 - Physical navigation is executed by an external robot-control layer through validated target codes.
 - Audio-device indexes and echo behavior must be tuned for the deployed microphone and speaker setup.
+- The automated tests don't cover the physical robot, real microphones or live cloud services.
 - Campus accuracy depends on keeping the CSV knowledge sources current.
 
 ## 🏆 Recognition
@@ -363,6 +353,8 @@ This is a team robotics project developed as part of **INNOVATRONICS at the Egyp
 ### 🎯 My Focus — Mahmoud Nagiub
 
 My primary contribution was the **AI and voice system** represented in this repository, including the streaming conversation pipeline, grounded campus retrieval, bilingual handling, response orchestration, runtime reliability, robot-state integration, and Raspberry Pi deployment work.
+
+**Muhammad Mohsen** also contributed to this repository.
 
 This project reflects the kind of engineering I want to continue building: AI systems that do more than return text—systems that interact with real users, connect to physical hardware, manage failure states, and operate as part of a complete product.
 
