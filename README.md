@@ -19,6 +19,13 @@
 
 INNO is a guide robot built for the Egyptian Chinese University (ECU). Ask it where a room, lab, department or staff member is. It answers out loud and can send the robot there.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/animated/guide-dark.svg" />
+    <img src="docs/animated/guide-light.svg" alt="A visitor asks INNO where the library is. The robot answers aloud and rolls towards it." width="100%" />
+  </picture>
+</p>
+
 This repository holds the robot's voice, search and conversation software. Answers about the campus come from the university's own data first, so the robot doesn't have to guess.
 
 <table>
@@ -135,12 +142,16 @@ Say "Hey INNO, where is the robotics lab?"
 > [!TIP]
 > On a Raspberry Pi, follow the [Raspberry Pi setup guide](docs/raspberry_pi_setup.md) instead. The versions in `constraints.txt` haven't been tried there.
 
-### Settings
+<details>
+<summary><b>Settings</b></summary>
+<br />
 
 | Setting | What it does |
 | :--- | :--- |
 | `ENGLISH_ONLY_MODE=false` | Turns on Arabic. Also set `ELEVENLABS_API_KEY` |
 | `MQTT_ENABLED=true` | Shares the robot's state over MQTT. Also set `MQTT_BROKER`, `MQTT_USERNAME` and `MQTT_PASSWORD` |
+
+</details>
 
 ## Testing
 
